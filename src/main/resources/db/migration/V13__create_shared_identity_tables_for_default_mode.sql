@@ -1,0 +1,40 @@
+CREATE TABLE IF NOT EXISTS tenant (
+    id          BIGSERIAL PRIMARY KEY,
+    name        VARCHAR(255) NOT NULL,
+    db_name     VARCHAR(255) NOT NULL UNIQUE,
+    status      VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS platform_user (
+    id          BIGSERIAL PRIMARY KEY,
+    username    VARCHAR(255) NOT NULL UNIQUE,
+    email       VARCHAR(255) NOT NULL UNIQUE,
+    password    VARCHAR(255),
+    status      VARCHAR(50) NOT NULL DEFAULT 'ACTIVE',
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    updated_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS platform_role (
+    id          BIGSERIAL PRIMARY KEY,
+    name        VARCHAR(100) NOT NULL UNIQUE,
+    description TEXT,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW()
+);
+
+CREATE TABLE IF NOT EXISTS user_tenant (
+    user_id     BIGINT NOT NULL REFERENCES platform_user(id) ON DELETE CASCADE,
+    tenant_id   BIGINT NOT NULL REFERENCES tenant(id) ON DELETE CASCADE,
+    role_name   VARCHAR(100) NOT NULL,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (user_id, tenant_id)
+);
+
+CREATE TABLE IF NOT EXISTS user_role (
+    user_id     BIGINT NOT NULL REFERENCES platform_user(id) ON DELETE CASCADE,
+    role_id     BIGINT NOT NULL REFERENCES platform_role(id) ON DELETE CASCADE,
+    created_at  TIMESTAMP WITH TIME ZONE NOT NULL DEFAULT NOW(),
+    PRIMARY KEY (user_id, role_id)
+);

@@ -1,0 +1,7 @@
+spring:
+  datasource:
+    url: jdbc:tc:postgresql:16-alpine:///ontoserv_test
+    username: test
+    password: test
+  flyway:
+    enabled: true

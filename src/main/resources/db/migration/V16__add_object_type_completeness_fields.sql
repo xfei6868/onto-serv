@@ -1,0 +1,5 @@
+ALTER TABLE object_type
+    ADD COLUMN IF NOT EXISTS icon_color VARCHAR(32),
+    ADD COLUMN IF NOT EXISTS title_key VARCHAR(255),
+    ADD COLUMN IF NOT EXISTS project_path VARCHAR(512);
+

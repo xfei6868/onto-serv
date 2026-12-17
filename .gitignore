@@ -1,0 +1,15 @@
+# Build outputs
+target/
+frontend/dist/
+frontend/node_modules/
+
+# IDE and OS
+.idea/
+*.iml
+.DS_Store
+
+# Local tooling
+.claude/settings.local.json
+
+# Logs
+*.log
